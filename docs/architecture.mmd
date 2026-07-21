@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph client [Next.js]
+    Login["/login"]
+    Catalog["/catalog"]
+  end
+
+  subgraph api [NestJS]
+    Auth[Auth]
+    Products[Products]
+    Guard[Session guard]
+  end
+
+  subgraph db [PostgreSQL]
+    Users[(users)]
+    Sessions[(sessions)]
+    ProductsTable[(products)]
+    Categories[(categories)]
+    Sponsored[(sponsored_items)]
+  end
+
+  Login -->|POST /auth/login| Auth
+  Auth --> Sessions
+  Auth --> Users
+  Catalog -->|GET /products| Products
+  Products --> Guard
+  Guard --> Sessions
+  Products --> ProductsTable
+  Products --> Categories
+  Products --> Sponsored
